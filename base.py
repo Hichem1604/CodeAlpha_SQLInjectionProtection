@@ -134,6 +134,16 @@ def lister_utilisateurs():
         ).fetchall()
 
 
+def rechercher_utilisateurs(terme):
+    modele = "%" + terme.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+    with connexion(lecture_seule=True) as conn:
+        return conn.execute(
+            "SELECT nom_utilisateur, role FROM utilisateurs "
+            "WHERE nom_utilisateur LIKE ? ESCAPE '\\' ORDER BY id",
+            (modele,),
+        ).fetchall()
+    
+
 def journaliser(type_evenement, nom_utilisateur=None, adresse_ip=None, details=""):
     with connexion() as conn:
         conn.execute(
