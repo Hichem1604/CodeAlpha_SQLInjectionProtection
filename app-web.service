@@ -1,0 +1,24 @@
+[Unit]
+Description=Application web CodeAlpha (Flask + gunicorn)
+After=network.target
+
+[Service]
+User=appweb
+Group=appweb
+WorkingDirectory=/opt/app-web
+EnvironmentFile=/etc/app-web/app.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+# gunicorn n'écoute que sur 127.0.0.1 : seul nginx (sur la même machine) peut lui parler.
+ExecStart=/opt/app-web/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - "app:create_app()"
+Restart=on-failure
+RestartSec=3
+
+# Durcissement : le service ne peut ni élever ses droits ni écrire ailleurs que dans ses données.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/app-web
+
+[Install]
+WantedBy=multi-user.target
