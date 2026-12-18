@@ -4,7 +4,7 @@ Cloud system that protects user data against **SQL injection**, using a **double
 
 CodeAlpha internship, **Task 2: Detecting Data Leaks Using SQL Injection**.
 
-> Version française : [README.fr.md](README.fr.md)
+
 
 **Live demo:** https://13-37-85-72.sslip.io
 *(hosted on a small AWS server; it may be switched off after the evaluation)*
